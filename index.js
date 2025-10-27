@@ -79,8 +79,13 @@ app.post("/stkpush", async (req, res) => {
 
     res.json(response.data);
   } catch (error) {
-    console.error(error.response?.data || error.message);
-    res.status(500).json({ error: error.response?.data || error.message });
+   if (error.response) {
+  console.error("M-PESA ERROR:", error.response.data);
+  res.status(400).json(error.response.data);
+} else {
+  console.error("GENERAL ERROR:", error.message);
+  res.status(500).json({ error: error.message });
+}
   }
 });
 
